@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1PLACEWORKZ® | Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="assets/logo.png" alt="1PLACEWORKZ logo"></div>
+  <nav><a href="index.html">Public Website</a></nav>
+</header>
+
+<main class="admin-wrap">
+  <div id="loginBox" class="panel login-panel">
+    <p class="eyebrow">PRIVATE ADMIN</p>
+    <h1>Admin Panel</h1>
+    <p>Only the site administrator can manage businesses.</p>
+    <input id="adminPassword" type="password" placeholder="Admin password">
+    <button class="btn full" onclick="login()">Login</button>
+    <p id="loginError" class="error"></p>
+  </div>
+
+  <div id="adminPanel" class="hidden">
+    <div class="admin-title">
+      <div>
+        <p class="eyebrow">CONTROL CENTER</p>
+        <h1>Manage Businesses</h1>
+      </div>
+      <button class="btn secondary" onclick="logout()">Log out</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="businessStat">0</b><span>Businesses</span></div>
+      <div class="stat"><b id="reviewStat">0</b><span>Reviews</span></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="formTitle">Add Business</h2>
+      <form id="businessForm">
+        <input type="hidden" id="businessId">
+        <div class="form-grid">
+          <label>Business name<input id="name" required></label>
+          <label>Category<input id="category" placeholder="Furniture" required></label>
+          <label>Location<input id="location" placeholder="Your city / area" required></label>
+          <label>Phone<input id="phone" placeholder="+91..." required></label>
+          <label>WhatsApp<input id="whatsapp" placeholder="91XXXXXXXXXX"></label>
+          <label>Image URL (optional)<input id="image"></label>
+        </div>
+        <label>Description<textarea id="description" rows="4" required></textarea></label>
+        <div class="form-actions">
+          <button class="btn" type="submit">Save Business</button>
+          <button class="btn secondary hidden" type="button" id="cancelEdit" onclick="resetForm()">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Businesses</h2>
+      <div id="adminBusinesses"></div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
